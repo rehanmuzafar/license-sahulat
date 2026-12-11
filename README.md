@@ -30,7 +30,7 @@ link**, plus the top 3 sources with scores. It warns when sources disagree and n
 | Lexical (TF-IDF + BM25) | 48.1% | 59.3% | 77.8% | 0.595 |
 | Semantic (embeddings) | 55.6% | 77.8% | 85.2% | 0.672 |
 | **Hybrid** | 66.7% | 81.5% | 85.2% | 0.740 |
-| **Whole bot** (hybrid + trust rules) | **66.7%** | **81.5%** | 81.5% | **0.735** |
+| **Whole bot** (hybrid + trust rules) | **66.7%** | **81.5%** | 85.2% | **0.742** |
 
 The bot also refused all 3 questions it had to refuse: prompt injection, Dubai and a CNIC.
 

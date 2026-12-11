@@ -135,7 +135,10 @@ class Bot:
                 delta[i] -= REGION_PENALTY  # unless the user asked about that place (Murree, Ring Road)
             if e.get("outdated"):
                 delta[i] -= OUTDATED_PENALTY
-            if (trust.topics(e["key"]) & trust.SERVICES) - q_services - {"learner"}:
+            p_services = trust.topics(e["key"]) & trust.SERVICES
+            if (q_services - {"learner"}) - p_services:
+                delta[i] -= SERVICE_PENALTY  # the question asks about renewal / retest... and this passage is not
+            if p_services - q_services - {"learner"}:
                 delta[i] -= SERVICE_PENALTY  # a renewal / international passage for a plain "fee" question
             if q_nums & trust.numbers(e["answer"]):
                 delta[i] += NUMBER_BOOST  # "950 rupay ka hai?" -> passages that state 950
@@ -161,19 +164,19 @@ class Bot:
         group = [i for i in order[1:4] if scores[i] >= max(self.threshold, best - CONFLICT_GAP) and self.disagree(best_id, i)]
         chosen = best_id
         if group:
-            chosen = max([best_id] + group, key=self.authority)
+            chosen = max([best_id] + group, key=lambda i: self.authority(i, asked_places))
             others = [i for i in [best_id] + group if i != chosen]
             ce = self.entries[chosen]
             out["conflict"] = {"chosen": ce.get("pid"), "others": [self.entries[i].get("pid") for i in others]}
             out["warnings"].append(
                 "Sources disagree: " + ", ".join(f"{self.entries[i].get('pid')} ({self.entries[i].get('date')})" for i in others)
-                + f" say something different. Showing {ce.get('pid')}, the "
+                + (" says" if len(others) == 1 else " say") + f" something different. Showing {ce.get('pid')}, the "
                 + ("newest official source" if ce.get("official") else "newest current source")
                 + ". Please confirm on DLIMS or at your licence centre.")
         e = self.entries[chosen]
         for i in raw_top:
             r = self.entries[i]
-            if i != chosen and r.get("region") and not r.get("unsafe") and i not in group:
+            if i != chosen and r.get("region") and not r.get("unsafe") and i not in group + [best_id]:
                 out["warnings"].append(f"Not used: {r.get('pid')} ({r['region']}) is about another place, not Punjab-wide rules.")
                 break
         if e.get("region"):
@@ -208,11 +211,13 @@ class Bot:
         same_vehicle = va == vb or (len(va) >= 3 and vb <= va) or (len(vb) >= 3 and va <= vb)
         return (ta & trust.SERVICES) == (tb & trust.SERVICES) and same_vehicle and (ta <= tb or tb <= ta)
 
-    def authority(self, i: int) -> tuple:
+    def authority(self, i: int, asked_places: set[str] = frozenset()) -> tuple:
         """Preference when sources disagree: current > old, Punjab-wide > one place,
         official (.gov.pk) > news/blog, then the newest date."""
         e = self.entries[i]
-        return (not e.get("outdated"), not e.get("region"), bool(e.get("official")), str(e.get("date") or ""))
+        # A one-place rule is the RIGHT answer when the user asked about that place (Ring Road, Murree).
+        local_ok = not e.get("region") or any(p in normalize(e["key"]) for p in asked_places)
+        return (not e.get("outdated"), local_ok, bool(e.get("official")), str(e.get("date") or ""))
 
     def retrieve(self, message: str) -> dict:
         ranking, scores = self.index.scores(message)  # order by `ranking`, judge by `scores` (0..1)

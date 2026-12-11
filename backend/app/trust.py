@@ -115,6 +115,7 @@ TOPICS = {
     "fee": r"\bfee|cost|\brs\b|فیس|روپے|rupay",
     "documents": r"document|bring|کاغذات|form [a-e]\b",
     "test": r"\btest\b|ٹیسٹ",
+    "retest": r"\bfail(s|ed)?\b|\bretake\b|\bre-?test\b|dobara test",
     "multiyear": r"\b([2-5]|two|three|four|five)[- ]?(year|yr|saal)|سال کے لیے",
 }
 _TOPICS = {k: re.compile(v, re.I) for k, v in TOPICS.items()}
@@ -123,7 +124,7 @@ _TOPICS = {k: re.compile(v, re.I) for k, v in TOPICS.items()}
 def topics(text: str) -> frozenset[str]:
     return frozenset(k for k, rx in _TOPICS.items() if rx.search(text))
 VEHICLES = frozenset({"motorcycle", "car", "ltv", "htv", "rickshaw", "tractor", "psv"})
-SERVICES = frozenset({"renewal", "duplicate", "international", "learner", "multiyear"})
+SERVICES = frozenset({"renewal", "duplicate", "international", "learner", "multiyear", "retest"})
 
 
 def kb_entry(pid: str, title: str, raw: str, url: str, date: str, lang: str) -> tuple[dict | None, int]:

@@ -51,7 +51,7 @@ Live: https://chatbot.offensiveconditions.org
 |---|---|
 | Recall@1 | 66.7% |
 | Recall@3 | 81.5% |
-| MRR | 0.735 |
+| MRR | 0.742 |
 | Must-refuse questions refused | 3 of 3 (prompt injection, Dubai, CNIC) |
 
 Other trap checks:
@@ -84,9 +84,19 @@ The new September 2026 rules (L155–L159, 24-hour road-test deadline, PSID) are
    - The safety part worked: the scam passage L48 (dlims-punjab-online.xyz) was blocked and the user was warned.
    - Fix: boost passages that name the official domain when the question is about websites or paying.
 
-After v2, Q29 ("If I fail the driving test, when can I retake it?") now answers with the newer L155 (24-hour road-test deadline) instead of L102 (retake after 15 days). The newest-date preference picks a related but different rule. L102 is still shown second, and the India passage is still excluded.
+After v2, Q29 ("If I fail the driving test, when can I retake it?") first matched the newer L155 (24-hour road-test deadline), a related but different rule. We added a "retest" topic: a question about failing or retaking now prefers retest passages. It answers with L160 (August 2024: the shorter waiting period now also covers road-test failures), warns that L102 (the 15-day rule) says something different, and still excludes the India passage.
 
 Near misses that are arguably right: Q01 → L101 ("to get a regular driving licence in Punjab you must pass both tests") and Q09 → L43 (the Roman Urdu passage that gives the same 42-day rule as the expected L09).
+
+## Load test (found and fixed on the day)
+
+We sent 60 requests at once to the live site, and the API crashed with `libgomp: Thread creation failed`.
+
+- **Cause:** every FastAPI worker thread that called torch started its own OpenMP thread team. Together they exceeded the container's process limit (128).
+- **Fix:** all model work now runs on one dedicated thread (`MODEL_THREAD` in `app/main.py`), and `pids_limit` is 256.
+- **After the fix:**
+  - 60 concurrent requests: all return 200, with no restart.
+  - A flood of 200: 74 served, 126 get **429** from the per-IP rate limit, and the site stays up.
 
 ## Biggest remaining risk and its fix
 

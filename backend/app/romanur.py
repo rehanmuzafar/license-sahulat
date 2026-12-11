@@ -28,9 +28,9 @@ _GROUPS = {
     "fine penalty": "jurmana jurmaana jurmane challan chalan",
     "renewal renew": "tajdeed tajdid",
     "lost duplicate": "gum gumshuda",
-    "both combined": "dono donon",
+    "both combined more than one category": "dono donon",
     "together": "saath sath",
-    "again retake": "dobara dubara",
+    "again retake retest": "dobara dubara",
     "home": "ghar",
     "abroad overseas": "bahar bairon bairoon",
     "real original verify": "asli asal",
@@ -45,6 +45,7 @@ _GROUPS = {
     "phone mobile": "mobail",
     "which": "konsa kaunsa kaun kon konsi kaunsi",
     "pay": "jama",
+    "fail": "fail feil",
 }
 for english, words in _GROUPS.items():
     for w in words.split():
