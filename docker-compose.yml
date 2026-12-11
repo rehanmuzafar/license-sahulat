@@ -31,7 +31,7 @@ services:
     user: "10001:10001"
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    pids_limit: 128
+    pids_limit: 256 # was 128: a burst of requests hit it (see MODEL_THREAD in app/main.py)
     mem_limit: 2g # the multilingual embedding model needs ~1 GB
     cpus: 2.0
     logging: { driver: json-file, options: { max-size: "5m", max-file: "3" } }

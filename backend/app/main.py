@@ -7,12 +7,14 @@ Security choices (OWASP LLM Top 10 talking points):
   * no docs, no debug, no stack traces or user messages in logs/responses (LLM02, LLM07)
 """
 
+import asyncio
 import hashlib
 import hmac
 import json
 import logging
 import os
 import random
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from functools import lru_cache
 from pathlib import Path
@@ -133,9 +135,16 @@ class ChatIn(BaseModel):
         return v
 
 
+# ALL model work runs on ONE thread. FastAPI would otherwise run up to 40 requests in parallel
+# threads, and each thread that calls torch starts its own OpenMP thread team: under a burst of
+# 60 requests that exceeded the container's process limit and crashed the API (found by load
+# test). One worker = one OMP team; a reply takes ~20-150 ms, and nginx caps each IP at 15 r/s.
+MODEL_THREAD = ThreadPoolExecutor(max_workers=1, thread_name_prefix="model")
+
+
 @app.post("/api/chat")
-def chat(body: ChatIn) -> dict:
-    reply = cached_reply(body.message)
+async def chat(body: ChatIn) -> dict:
+    reply = await asyncio.get_running_loop().run_in_executor(MODEL_THREAD, cached_reply, body.message)
     # Logged for abuse monitoring, but CNIC / phone / email are MASKED first (LLM02).
     log.info("chat q=%r kind=%s source=%s", scrub_pii(body.message)[0][:120], reply.get("kind"),
              (reply.get("source") or {}).get("pid"))

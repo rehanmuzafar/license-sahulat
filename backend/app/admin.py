@@ -95,6 +95,7 @@ def upsert(row: Row, request: Request) -> dict:
     with _lock:  # one rebuild at a time
         overlay = [r for r in load_overlay() if r["id"] != row.id] + [row.model_dump()]
         started = time.perf_counter()
-        info = _rebuild(overlay)
+        from app.main import MODEL_THREAD  # noqa: PLC0415 - same single model thread as chat
+        info = MODEL_THREAD.submit(_rebuild, overlay).result()
         save_overlay(overlay)
     return {"ok": True, "seconds": round(time.perf_counter() - started, 1), **info}
