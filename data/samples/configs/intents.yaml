@@ -1,0 +1,6 @@
+mode: qa
+file: data/samples/intents.json
+question_col: question
+answer_col: answer
+label_col: intent
+threshold: 0.25

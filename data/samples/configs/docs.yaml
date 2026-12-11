@@ -1,0 +1,8 @@
+mode: docs
+file: data/samples/docs_handbook.md
+threshold: 0.2
+retriever: hybrid
+chunk_size: 220
+chunk_overlap: 0.2
+eval_file: data/samples/docs_eval.csv
+embedding_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2

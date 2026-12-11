@@ -1,0 +1,143 @@
+{
+  "intents": [
+    {
+      "tag": "admissions_0",
+      "patterns": [
+        "When do admissions open?",
+        "What is the admission deadline?",
+        "admission kab start hoti hai",
+        "Last date to apply for fall semester?"
+      ],
+      "responses": [
+        "Admissions for the Fall semester open on 1 June and close on 15 August. Apply online through the admissions portal."
+      ]
+    },
+    {
+      "tag": "admissions_1",
+      "patterns": [
+        "What is the eligibility criteria for admission?",
+        "Minimum marks required for admission?",
+        "admission ke liye kitne marks chahiye",
+        "Am I eligible with 55% in FSc?"
+      ],
+      "responses": [
+        "You need at least 60% marks in intermediate (FSc, ICS or A-levels) and must pass the university entry test."
+      ]
+    },
+    {
+      "tag": "admissions_2",
+      "patterns": [
+        "What is the pattern of the entry test?",
+        "How many questions are in the entry test?",
+        "entry test mein kya aata hai",
+        "Is there negative marking in the test?"
+      ],
+      "responses": [
+        "The entry test has 100 MCQs: 40 maths, 30 English, 30 analytical reasoning. No negative marking."
+      ]
+    },
+    {
+      "tag": "admissions_3",
+      "patterns": [
+        "Which documents are required for admission?",
+        "What papers do I need to submit?",
+        "admission ke liye documents konse chahiye"
+      ],
+      "responses": [
+        "Bring your CNIC or B-form, matric and intermediate certificates, 4 passport photos and the paid fee challan."
+      ]
+    },
+    {
+      "tag": "fees_4",
+      "patterns": [
+        "What is the fee per semester?",
+        "How much is the tuition fee?",
+        "fee kitni hai",
+        "BS ki fees kya hai",
+        "What does the MS program cost?"
+      ],
+      "responses": [
+        "Tuition is Rs. 95,000 per semester for BS programs and Rs. 120,000 per semester for MS programs."
+      ]
+    },
+    {
+      "tag": "fees_5",
+      "patterns": [
+        "Can I pay the fee in installments?",
+        "Is there an installment plan for fees?",
+        "fees qiston mein de sakte hain"
+      ],
+      "responses": [
+        "Fees can be paid in two installments: 60% before classes start and 40% before mid-term exams."
+      ]
+    },
+    {
+      "tag": "fees_6",
+      "patterns": [
+        "What is the fine for late fee payment?",
+        "What happens if I pay my fees late?",
+        "late fee ka jurmana kitna hai"
+      ],
+      "responses": [
+        "A late fee fine of Rs. 500 per day is charged after the due date, up to a maximum of Rs. 10,000."
+      ]
+    },
+    {
+      "tag": "fees_7",
+      "patterns": [
+        "What is the fee refund policy?",
+        "Will I get my money back if I leave?",
+        "fees wapis milti hai kya"
+      ],
+      "responses": [
+        "Fees are refunded 100% before classes start, 50% in the first two weeks, and not after that."
+      ]
+    },
+    {
+      "tag": "scholarships_8",
+      "patterns": [
+        "Are there merit scholarships?",
+        "How can I get a scholarship based on CGPA?",
+        "merit scholarship kaise milti hai",
+        "What GPA do I need for a scholarship?"
+      ],
+      "responses": [
+        "Merit scholarships cover 25% to 100% of tuition for students with a CGPA of 3.5 or above."
+      ]
+    },
+    {
+      "tag": "scholarships_9",
+      "patterns": [
+        "Is there need based financial aid?",
+        "I cannot afford the fees, is there any help?",
+        "financial aid ke liye kaise apply karein"
+      ],
+      "responses": [
+        "Need-based financial aid is available. Submit the financial aid form with your family income proof before week 3."
+      ]
+    },
+    {
+      "tag": "hostel_10",
+      "patterns": [
+        "Is hostel available?",
+        "What are the hostel charges?",
+        "hostel ki fees kitni hai",
+        "Does the university have accommodation for girls?"
+      ],
+      "responses": [
+        "Separate boys and girls hostels are on campus. A shared room costs Rs. 18,000 per month including meals."
+      ]
+    },
+    {
+      "tag": "hostel_11",
+      "patterns": [
+        "What is the hostel timing?",
+        "When do hostel gates close?",
+        "hostel kitne baje band hota hai"
+      ],
+      "responses": [
+        "Hostel gates close at 10 pm for boys and 8 pm for girls. Late entry needs the warden's permission."
+      ]
+    }
+  ]
+}

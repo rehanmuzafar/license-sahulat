@@ -1,0 +1,13 @@
+# The university sample with tuned settings. Used by the API tests (backend/tests/conftest.py),
+# so tests never depend on whatever dataset.yaml currently points at.
+mode: qa
+file: data/samples/qa_university.csv
+question_col: question
+answer_col: answer
+label_col: category
+threshold: 0.3
+word_weight: 0.5
+char_weight: 0.5
+answer_weight: 0.5
+embedding_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+alpha: 0.5

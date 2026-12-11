@@ -1,0 +1,37 @@
+# The ONLY file to edit on hackathon day. Then: make index && make deploy
+#
+# mode: kb        table of passages with sources (id, title, text, source_url, last_updated, language)  [AIrHack]
+#       docs      PDF / TXT / MD (one file or a folder) -> passages with file/page/section
+#       qa        question/answer pairs
+#       classify  text + label -> predicted label with confidence
+mode: kb
+file: data/airhack/license_kb.csv          # 11:30: switch to data/airhack/license_kb_v2.csv, make index, make deploy
+id_col: id
+title_col: title
+text_col: text
+url_col: source_url
+date_col: last_updated
+lang_col: language
+label_col: null
+threshold: 0.45             # below this score: the refusal line. make index recommends one.
+refusal: "Maazrat! Yeh maloomat official record mein nahi mili. Baraye meharbani DLIMS ya qareebi licence centre se tasdeeq karein."
+
+# --- search -------------------------------------------------------------------------------
+retriever: hybrid           # lexical | semantic | hybrid
+embedding_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2   # English + Urdu + Roman Urdu
+alpha: 0.75                 # hybrid: weight of the semantic score (0 = lexical only, 1 = semantic only)
+fusion: weighted            # weighted | rrf (Reciprocal Rank Fusion)
+eval_file: data/airhack/test_queries.csv   # organisers' 30 practice questions (query, expected_ids, type)
+
+# --- lexical tuning -----------------------------------------------------------------------
+word_weight: 0.5
+char_weight: 0.5
+answer_weight: 0.0
+bm25_weight: 0.3            # BM25 inside the lexical score (0..1)
+spell_correct: true
+stopwords: false
+ambiguity_margin: 0.0       # kb: near-ties are handled by the conflict rules instead
+smalltalk: true
+scrub_answers: true
+test_size: 0.2
+seed: 42

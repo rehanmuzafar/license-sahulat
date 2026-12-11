@@ -1,0 +1,4 @@
+mode: qa
+file: data/samples/qa_university.csv
+question_col: questions
+answer_col: answer

@@ -1,0 +1,66 @@
+# OFFCON AI Assistant.
+#
+#   internet -> your TLS reverse proxy -> web (nginx: headers, rate limit, static) -> api
+#
+# No host ports at all: the only way in is the reverse proxy, over its Docker network
+# (EDGE_NETWORK, written to .env by deploy.sh). The API sits on an internal network that
+# only `web` can reach: no internet access, invisible to the proxy's other services.
+name: offcon-chatbot
+
+services:
+  api:
+    build: ./backend
+    image: offcon-chatbot-api:latest
+    container_name: offcon-chatbot-api
+    restart: unless-stopped
+    environment:
+      MODEL_DIR: /models
+      MODEL_SHA256: ${MODEL_SHA256:-}
+      ADMIN_DIR: /admin-data
+    # ADMIN_PASSWORD lives only in this server-side file (created by deploy.sh, mode 600, never in git).
+    env_file:
+      - path: ./admin.env
+        required: false
+    volumes:
+      - ./backend/models:/models:ro
+      - ./backend/hf_models:/hf_models:ro
+      - admin-data:/admin-data   # admin page edits (JSON), the only writable path
+    networks: [internal]
+    read_only: true
+    tmpfs: ["/tmp:size=64m"]
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    mem_limit: 2g # the multilingual embedding model needs ~1 GB
+    cpus: 2.0
+    logging: { driver: json-file, options: { max-size: "5m", max-file: "3" } }
+
+  web:
+    # Unprivileged nginx: runs as uid 101 on port 8080, needs no Linux capabilities.
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    container_name: offcon-chatbot-web
+    restart: unless-stopped
+    depends_on: [api]
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+      - ./nginx/chatbot.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [internal, edge]
+    read_only: true
+    tmpfs: ["/tmp:size=32m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 0.5
+    logging: { driver: json-file, options: { max-size: "5m", max-file: "3" } }
+
+volumes:
+  admin-data:
+
+networks:
+  internal:
+    internal: true # no route to the internet or to anything else
+  edge:
+    external: true # the reverse proxy's existing network, so it can reach `web`
+    name: ${EDGE_NETWORK:?EDGE_NETWORK not set}

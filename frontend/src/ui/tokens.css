@@ -1,0 +1,74 @@
+/*
+ * OFFCON edge design tokens (docs/design/design-system.md).
+ * Import after "tailwindcss" in each app's stylesheet.
+ */
+
+@theme {
+  /* Only our palette exists; Tailwind's defaults are removed on purpose. */
+  --color-*: initial;
+  --color-ink: #050508;
+  --color-slate: #16122c;
+  --color-rule: #2a2542;
+  --color-paper: #edebff;
+  --color-fog: #a09cc0;
+  --color-signal: #a855f7;
+  --color-wire: #3b9eff;
+  --color-ok: #2fd17a;
+  --color-warn: #ffb547;
+  --color-alarm: #ff5c7a;
+
+  --font-*: initial;
+  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: "Archivo Variable", "IBM Plex Sans Variable", sans-serif;
+
+  /* Ratio 1.25 on 16 px. */
+  --text-*: initial;
+  --text-small: 0.8rem;
+  --text-body: 1rem;
+  --text-lead: 1.25rem;
+  --text-h3: 1.5625rem;
+  --text-h2: 1.953rem;
+  --text-h1: 2.441rem;
+  --text-display: 3.052rem;
+  --text-timer: clamp(3rem, 9vw, 6rem);
+
+  /* Radii follow hierarchy. Seat tiles use none. */
+  --radius-*: initial;
+  --radius-chip: 2px;
+  --radius-panel: 6px;
+  --radius-dot: 9999px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-signal);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

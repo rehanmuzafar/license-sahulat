@@ -1,0 +1,5 @@
+mode: classify
+file: data/samples/classify_tickets.csv
+text_col: text
+label_col: label
+threshold: 0.35

@@ -1,0 +1,21 @@
+.venv/
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+# Trained artefacts are rebuilt with `make train` (and joblib is pickle: never commit untrusted ones).
+backend/models/*
+!backend/models/.gitkeep
+
+# Embedding models (downloaded by make models, ~560 MB)
+backend/hf_models/
+
+# Deployment target (host alias, network): private
+.env.deploy
+.env.*
+!.env.deploy.example
+
+# rehearsal documents (third-party manuals)
+data/rehearsal/docs/
