@@ -73,7 +73,9 @@ def unsafe_reason(raw_text: str, url: str) -> str | None:
 def region_note(title: str, text: str) -> str | None:
     """A label like "SINDH ONLY: fines" when the passage is about another place."""
     head = f"{title} {text.split('.')[0]}"
-    if REGION.search(title) or re.search(r"\(not (punjab|pakistan)\)|- not pakistan|not punjab\)", head, re.I):
+    # "In Murree: ...", "On Lahore Ring Road only: ..." = a rule for one place, not all of Punjab.
+    local = re.match(r"\s*(in|on) (murree|lahore ring road|[A-Z][a-z]+ (city|district))\b", text, re.I)
+    if REGION.search(title) or local or re.search(r"\(not (punjab|pakistan)\)|- not pakistan|not punjab\)", head, re.I):
         return title
     return None
 

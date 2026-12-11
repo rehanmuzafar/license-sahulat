@@ -5,7 +5,7 @@
 #       qa        question/answer pairs
 #       classify  text + label -> predicted label with confidence
 mode: kb
-file: data/airhack/license_kb.csv          # 11:30: switch to data/airhack/license_kb_v2.csv, make index, make deploy
+file: data/airhack/license_kb_v2.csv       # 11:30 data update (v1: data/airhack/license_kb.csv)
 id_col: id
 title_col: title
 text_col: text

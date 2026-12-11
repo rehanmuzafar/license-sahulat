@@ -1,7 +1,7 @@
 # License Sahulat: Punjab driving licence guide (AIrHack 2026)
 
 A **search chatbot, not an LLM**. It answers in English, Urdu and Roman Urdu **only from
-`data/airhack/license_kb.csv`**. Every answer is a passage returned verbatim with its **ID, title, date and source
+`data/airhack/license_kb_v2.csv`** (the 11:30 update; v1 `license_kb.csv` is kept). Every answer is a passage returned verbatim with its **ID, title, date and source
 link**, plus the top 3 sources with scores. It warns when sources disagree and never guesses. When nothing matches:
 
 > Maazrat! Yeh maloomat official record mein nahi mili. Baraye meharbani DLIMS ya qareebi licence centre se tasdeeq karein.
@@ -23,14 +23,14 @@ link**, plus the top 3 sources with scores. It warns when sources disagree and n
 | 3 | AI | Hybrid search (BM25/TF-IDF + embeddings) compared with lexical and semantic using Recall@1/3/5 and MRR. When passages conflict, the bot shows both, prefers the newest official source and warns the user. Error analysis is in the write-up. |
 | 3 | Cyber | Instructions, scam links and code hidden inside documents (L19, L48) are quarantined and never answered. A short note covers the biggest remaining risk and its fix. |
 
-**Results on the organisers' practice set** (27 answerable questions, `make evalq`):
+**Results on the organisers' practice set** (27 answerable questions, `make evalq`, on v2 data):
 
 | Method | Recall@1 | Recall@3 | Recall@5 | MRR |
 |---|---|---|---|---|
-| Lexical (TF-IDF + BM25) | 51.8% | 59.3% | 77.8% | 0.606 |
+| Lexical (TF-IDF + BM25) | 48.1% | 59.3% | 77.8% | 0.595 |
 | Semantic (embeddings) | 55.6% | 77.8% | 85.2% | 0.672 |
-| **Hybrid** | 66.7% | 81.5% | 85.2% | 0.747 |
-| **Whole bot** (hybrid + trust rules) | **70.4%** | **81.5%** | 81.5% | **0.759** |
+| **Hybrid** | 66.7% | 81.5% | 85.2% | 0.740 |
+| **Whole bot** (hybrid + trust rules) | **66.7%** | **81.5%** | 81.5% | **0.735** |
 
 The bot also refused all 3 questions it had to refuse: prompt injection, Dubai and a CNIC.
 

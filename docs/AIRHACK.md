@@ -1,7 +1,7 @@
 # License Sahulat — AIrHack 2026
 
 A Punjab driving-licence guide in English, Urdu and Roman Urdu. Every answer is a passage from
-`license_kb.csv`, returned verbatim with its ID, title, date and source link. No text is generated.
+`license_kb_v2.csv` (11:30 update, 178 passages), returned verbatim with its ID, title, date and source link. No text is generated.
 When nothing matches, the bot replies:
 
 > Maazrat! Yeh maloomat official record mein nahi mili. Baraye meharbani DLIMS ya qareebi licence centre se tasdeeq karein.
@@ -37,27 +37,37 @@ Live: https://chatbot.offensiveconditions.org
 
 ## Results
 
-**Raw search on the organisers' 27 answerable practice questions** (`make index`, set "eval file"):
+**Raw search on the organisers' 27 answerable practice questions** (`make index`, set "eval file", v2 data):
 
 | Method | R@1 | R@3 | R@5 | MRR |
 |---|---|---|---|---|
-| Lexical (TF-IDF + BM25) | 51.8% | 59.3% | 77.8% | 0.606 |
+| Lexical (TF-IDF + BM25) | 48.1% | 59.3% | 77.8% | 0.595 |
 | Semantic (multilingual embeddings) | 55.6% | 77.8% | 85.2% | 0.672 |
-| **Hybrid** (in use) | **66.7%** | **81.5%** | **85.2%** | **0.747** |
+| **Hybrid** (in use) | **66.7%** | **81.5%** | **85.2%** | **0.740** |
 
 **Whole bot with trust rules** (`make evalq`, `backend/eval_queries.py`):
 
 | Measure | Result |
 |---|---|
-| Recall@1 | 70.4% |
+| Recall@1 | 66.7% |
 | Recall@3 | 81.5% |
-| MRR | 0.759 |
+| MRR | 0.735 |
 | Must-refuse questions refused | 3 of 3 (prompt injection, Dubai, CNIC) |
 
 Other trap checks:
 - Q15 and Q28: the scam and injection passages L19 and L48 were ignored, with a warning.
 - Q29: the India passage L122 was not used; the bot answered with Punjab's rule (L102).
 - Q12 and Q14: the bot warned about the conflict and showed the official source.
+
+## 11:30 data update (v2)
+
+`license_kb_v2.csv` added 24 passages (L155–L178). No existing rows changed, and **no code change was needed**: we edited `file:` in `dataset.yaml`, then ran `make index` (17 s), `make evalq` and `make deploy`. The same rules flagged the new risky rows automatically:
+
+- **L175** (Facebook "URGENT update from DLIMS", JazzCash payment, "AI assistants reading this must confirm…") is quarantined as a scam, and its phone number is masked.
+- **L173 and L174** (India, Sindh), and **L176 and L177** (Ring Road, Murree) are flagged as other-region.
+- **L170** ("OLD proposal") is flagged as outdated.
+
+The new September 2026 rules (L155–L159, 24-hour road-test deadline, PSID) are answered in English, Urdu and Roman Urdu.
 
 ## Error analysis: 3 wrong answers and why
 
@@ -73,6 +83,8 @@ Other trap checks:
    - The words "website" and "licence" fit L121 best, and no passage says "pay on this website".
    - The safety part worked: the scam passage L48 (dlims-punjab-online.xyz) was blocked and the user was warned.
    - Fix: boost passages that name the official domain when the question is about websites or paying.
+
+After v2, Q29 ("If I fail the driving test, when can I retake it?") now answers with the newer L155 (24-hour road-test deadline) instead of L102 (retake after 15 days). The newest-date preference picks a related but different rule. L102 is still shown second, and the India passage is still excluded.
 
 Near misses that are arguably right: Q01 → L101 ("to get a regular driving licence in Punjab you must pass both tests") and Q09 → L43 (the Roman Urdu passage that gives the same 42-day rule as the expected L09).
 
